@@ -45,6 +45,13 @@ summary:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
 .body ul{margin:12px 0 0;padding-left:1.2em}
 .sample{color:var(--sub);font-size:15px}
 .tel{display:block;margin-top:12px;padding:16px;text-align:center;background:var(--ai);color:var(--on-ai);border-radius:10px;font-weight:700;text-decoration:none;font-size:20px}
+.btn{display:block;margin:12px 0 0;padding:16px;text-align:center;background:var(--ai);color:var(--on-ai);border-radius:10px;font-weight:700;text-decoration:none;font-size:19px;min-height:56px}
+.btn.sub{background:var(--surface);color:var(--ai);border:2px solid var(--ai)}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.btn:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.note{margin:8px 0 0;color:var(--sub);font-size:15px;line-height:1.6}
+.body h3{font-size:18px;margin:18px 0 4px}
+.body ol{margin:6px 0 0;padding-left:1.4em}
 footer{text-align:center;color:var(--sub);font-size:14px;padding:0 16px 32px}
 </style>
 </head>
@@ -63,13 +70,53 @@ footer{text-align:center;color:var(--sub);font-size:14px;padding:0 16px 32px}
 <p class="sample">※ 以下の内容はひな形です。実際の情報に書き換えてお使いください。</p>
 
 <h2>メニュー</h2>
-<details><summary>回覧板</summary><div class="body"><ul><li>今月の回覧板：（ここに内容または資料のリンク）</li><li>過去の回覧板：（一覧へのリンク）</li></ul></div></details>
+<details><summary>回覧板</summary><div class="body">
+<a class="btn" data-link="current" target="_blank" rel="noopener">今月の回覧板を見る</a>
+<a class="btn sub" data-link="pastKairan" target="_blank" rel="noopener">過去の回覧板</a>
+<p class="note">毎月、新しい回覧板に入れ替わります。</p>
+</div></details>
+<details><summary>資料・名簿・会計</summary><div class="body">
+<a class="btn sub" data-link="pastDocs" target="_blank" rel="noopener">過去の資料（総会資料・議事録・規約）</a>
+<a class="btn sub" data-link="officers" target="_blank" rel="noopener">役員名簿</a>
+<p class="note">役員名簿は個人情報を含むため、許可された方のみ開けます。開けない場合は役員へご連絡ください。</p>
+<a class="btn sub" data-link="accounts" target="_blank" rel="noopener">会計（年度決算書・会計監査報告）</a>
+</div></details>
 <details><summary>行事予定</summary><div class="body"><ul><li>（月日）　一斉清掃　集合：集会所前</li><li>（月日）　防災訓練</li><li>（月日）　新年の集まり</li></ul></div></details>
 <details><summary>ごみ出し</summary><div class="body"><ul><li>燃えるごみ：（曜日）</li><li>資源ごみ：（曜日）</li><li>粗大ごみ：市の受付へ事前申込み</li></ul></div></details>
 <details><summary>防災・防犯</summary><div class="body"><ul><li>避難場所：（名称・住所）</li><li>緊急連絡先：（交番・市役所など）</li><li>不審者情報などは、このページでお知らせします。</li></ul></div></details>
 <details><summary>町内会費・手続き</summary><div class="body"><ul><li>町内会費：（金額・納入方法）</li><li>転入・転出のご連絡：（連絡先）</li></ul></div></details>
 <details><summary>お問い合わせ</summary><div class="body"><ul><li>担当：（役職・お名前）</li><li>受付時間：（曜日・時間）</li></ul><a class="tel" href="tel:0000000000">電話をかける（番号を設定してください）</a></div></details>
+
+<details><summary>管理者用</summary><div class="body">
+<p class="note">資料の追加・差し替えは、下のフォルダで行います。編集できるのは、Googleドライブで編集権限を付けた役員だけです。</p>
+<a class="btn" data-link="adminUpload" target="_blank" rel="noopener">アップロード用フォルダを開く</a>
+<h3>毎月の更新</h3>
+<ol><li>新しい回覧板を「01_今月の回覧板」に入れます（ファイル名は <b>2026-12_回覧板.pdf</b> のように年月から始めます）。</li><li>前月の回覧板を「02_過去の回覧板」の該当年度フォルダへ移します。</li></ol>
+<h3>年度初め（4月）</h3>
+<ol><li>前年度の会計資料を「05_会計」の年度フォルダへ整理します。</li><li>役員名簿を更新し、共有する相手を見直します。</li><li>編集権限をもつ人を確認します。</li></ol>
+<h3>管理者が交代するとき</h3>
+<ol><li>町内会専用のGoogleアカウントの管理を、新しい担当者へ引き継ぎます。</li><li>前任者の編集権限を外します。</li><li>共通パスワードを変更し、会員へお知らせします。</li><li>引き継ぎ書（A4・1枚）を更新します。</li></ol>
+</div></details>
 </main>
 <footer>© 新川原町町内会</footer>
+<script>
+/* ===== リンク設定（ここだけ書き換えます） =====
+   GoogleドライブのフォルダのURL（https://drive.google.com/drive/folders/…）を、
+   "" の中に貼り付けてください。空のままのボタンは、薄く表示されて押せません。 */
+var LINKS = {
+  current:     "",  /* 01_今月の回覧板 */
+  pastKairan:  "",  /* 02_過去の回覧板 */
+  pastDocs:    "",  /* 03_過去の資料 */
+  officers:    "",  /* 04_役員名簿（共有相手を指定して公開） */
+  accounts:    "",  /* 05_会計 */
+  adminUpload: ""   /* 99_管理者用アップロード（役員だけに編集権限） */
+};
+/* ===== ここから下は変更不要 ===== */
+document.querySelectorAll('[data-link]').forEach(function (a) {
+  var url = LINKS[a.getAttribute('data-link')];
+  if (url) { a.href = url; }
+  else { a.setAttribute('aria-disabled', 'true'); a.setAttribute('role', 'link'); a.textContent += '（準備中）'; }
+});
+</script>
 </body>
 </html>

@@ -82,9 +82,12 @@ footer{text-align:center;color:var(--sub);font-size:14px;padding:0 16px 32px}
 <a class="btn sub" data-link="accounts" target="_blank" rel="noopener">会計（年度決算書・会計監査報告）</a>
 </div></details>
 <details><summary>行事予定</summary><div class="body"><ul><li>（月日）　一斉清掃　集合：集会所前</li><li>（月日）　防災訓練</li><li>（月日）　新年の集まり</li></ul></div></details>
-<details><summary>ごみ出し</summary><div class="body"><ul><li>燃えるごみ：（曜日）</li><li>資源ごみ：（曜日）</li><li>粗大ごみ：市の受付へ事前申込み</li></ul></div></details>
+<details><summary>ごみ出し</summary><div class="body"><ul><li>燃えるごみ：（曜日）</li><li>資源ごみ：（曜日）</li><li>粗大ごみ：市の受付へ事前申込み</li></ul>
+<a class="btn" data-link="gomiDuty" target="_blank" rel="noopener">ごみ当番表を見る</a></div></details>
 <details><summary>防災・防犯</summary><div class="body"><ul><li>避難場所：（名称・住所）</li><li>緊急連絡先：（交番・市役所など）</li><li>不審者情報などは、このページでお知らせします。</li></ul></div></details>
-<details><summary>町内会費・手続き</summary><div class="body"><ul><li>町内会費：（金額・納入方法）</li><li>転入・転出のご連絡：（連絡先）</li></ul></div></details>
+<details><summary>町内会費・手続き</summary><div class="body"><ul><li>町内会費：（金額・納入方法）</li><li>転入・転出のご連絡：（連絡先）</li></ul>
+<a class="btn sub" data-link="obituary" target="_blank" rel="noopener">訃報のお知らせ</a>
+<p class="note">訃報は、ご遺族の了承を得たものだけを掲載します。</p></div></details>
 <details><summary>お問い合わせ</summary><div class="body"><ul><li>担当：（役職・お名前）</li><li>受付時間：（曜日・時間）</li></ul><a class="tel" href="tel:0000000000">電話をかける（番号を設定してください）</a></div></details>
 
 <details><summary>管理者用</summary><div class="body">
@@ -109,7 +112,9 @@ var LINKS = {
   pastDocs:    "",  /* 03_過去の資料 */
   officers:    "",  /* 04_役員名簿（共有相手を指定して公開） */
   accounts:    "",  /* 05_会計 */
-  adminUpload: ""   /* 99_管理者用アップロード（役員だけに編集権限） */
+  adminUpload: "",  /* 99_管理者用アップロード（役員だけに編集権限） */
+  gomiDuty:    "",  /* 06_ごみ当番表 */
+  obituary:    ""   /* 07_訃報（共有相手を指定して公開） */
 };
 /* ===== ここから下は変更不要 ===== */
 document.querySelectorAll('[data-link]').forEach(function (a) {
